@@ -26,6 +26,9 @@ using DateTimeExtensions.Common;
 
 namespace DateTimeExtensions.WorkingDays.CultureStrategies
 {
+    // Statutory holidays: Ley Orgánica del Trabajo, los Trabajadores y las Trabajadoras (2012), art. 184
+    // (1 January, Carnival Monday and Tuesday, Maundy Thursday, Good Friday, 1 May, 24, 25 and 31 December)
+    // and Ley de Fiestas Nacionales (1971), art. 1 (19 April, 24 June, 5 July, 24 July, 12 October).
     [Locale("es-VE")]
     public class ES_VEHolidayStrategy : HolidayStrategyBase, IObservancesStrategy
     {
@@ -34,11 +37,20 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             this.InnerObservances.AddHoliday(GlobalHolidays.NewYear);
             this.InnerObservances.AddHoliday(KingsDay);
             this.InnerObservances.AddHoliday(ConstitutionDay);
+            this.InnerObservances.AddHoliday(CarnivalMonday);
+            this.InnerObservances.AddHoliday(ChristianHolidays.Carnival);
+            this.InnerObservances.AddHoliday(ChristianHolidays.MaundyThursday);
+            this.InnerObservances.AddHoliday(ChristianHolidays.GoodFriday);
+            this.InnerObservances.AddHoliday(DeclarationOfIndependence);
             this.InnerObservances.AddHoliday(SimonBolivarBirthDay);
             this.InnerObservances.AddHoliday(GlobalHolidays.InternationalWorkersDay);
+            this.InnerObservances.AddHoliday(BattleOfCarabobo);
             this.InnerObservances.AddHoliday(IndependenceDay);
+            this.InnerObservances.AddHoliday(DayOfIndigenousResistance);
             this.InnerObservances.AddHoliday(JoseGregorioHernandezDay);
+            this.InnerObservances.AddHoliday(ChristianHolidays.ChristmasEve);
             this.InnerObservances.AddHoliday(ChristianHolidays.Christmas);
+            this.InnerObservances.AddHoliday(GlobalHolidays.NewYearsEve);
         }
 
 
@@ -109,9 +121,69 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             {
                 if (joseGregorioHernandezDay == null)
                 {
-                    joseGregorioHernandezDay = new NamedDay("José Gregorio Hernández's  Day", new FixedDayResolver(26, 10));
+                    joseGregorioHernandezDay = new NamedDay("José Gregorio Hernández's  Day", new FixedDayResolver(10, 26));
                 }
                 return joseGregorioHernandezDay;
+            }
+        }
+
+        // Monday before Ash Wednesday - Carnival Monday
+        private static NamedDay carnivalMonday;
+
+        public static NamedDay CarnivalMonday
+        {
+            get
+            {
+                if (carnivalMonday == null)
+                {
+                    carnivalMonday = new NamedDay("Carnival Monday", new EasterBasedDayResolver(-48));
+                }
+                return carnivalMonday;
+            }
+        }
+
+        // 19 April - Declaration of Independence
+        private static NamedDay declarationOfIndependence;
+
+        public static NamedDay DeclarationOfIndependence
+        {
+            get
+            {
+                if (declarationOfIndependence == null)
+                {
+                    declarationOfIndependence = new NamedDay("Declaration of Independence", new FixedDayResolver(4, 19));
+                }
+                return declarationOfIndependence;
+            }
+        }
+
+        // 24 June - Battle of Carabobo
+        private static NamedDay battleOfCarabobo;
+
+        public static NamedDay BattleOfCarabobo
+        {
+            get
+            {
+                if (battleOfCarabobo == null)
+                {
+                    battleOfCarabobo = new NamedDay("Battle of Carabobo", new FixedDayResolver(6, 24));
+                }
+                return battleOfCarabobo;
+            }
+        }
+
+        // 12 October - Day of Indigenous Resistance
+        private static NamedDay dayOfIndigenousResistance;
+
+        public static NamedDay DayOfIndigenousResistance
+        {
+            get
+            {
+                if (dayOfIndigenousResistance == null)
+                {
+                    dayOfIndigenousResistance = new NamedDay("Day of Indigenous Resistance", new FixedDayResolver(10, 12));
+                }
+                return dayOfIndigenousResistance;
             }
         }
 
