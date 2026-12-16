@@ -144,6 +144,19 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             }
         }
 
+        // KoreanLunisolarCalendar numbers a leap month as a month of its own, so from the leap month on
+        // a lunar month's index is one higher than its number (2023 has a leap 2nd month, so its 4th month is month 5).
+        // Lunar months 1 to 8 of a lunar year fall in the Gregorian year of the same number.
+        private static FixedDayResolver LunarDayResolver(int month, int day)
+        {
+            return new FixedDayResolver(year =>
+            {
+                int leapMonth = KoreanLunisolarCalendar.GetLeapMonth(year);
+                int monthIndex = leapMonth > 0 && month >= leapMonth ? month + 1 : month;
+                return KoreanLunisolarCalendar.ToDateTime(year, monthIndex, day, 0, 0, 0, 0);
+            });
+        }
+
         private static bool IsWeekend(DateTime date)
         {
             return date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday;
@@ -177,7 +190,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             {
                 if (seolnal == null)
                 {
-                    seolnal = new NamedDay("Seolnal", new FixedDayResolver(1, 1, KoreanLunisolarCalendar));
+                    seolnal = new NamedDay("Seolnal", LunarDayResolver(1, 1));
                 }
                 return seolnal;
             }
@@ -219,7 +232,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             {
                 if (seokgatansinil == null)
                 {
-                    seokgatansinil = new NamedDay("SeokgaTansinil", new FixedDayResolver(4, 8, KoreanLunisolarCalendar));
+                    seokgatansinil = new NamedDay("SeokgaTansinil", LunarDayResolver(4, 8));
                 }
                 return seokgatansinil;
             }
@@ -276,7 +289,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             {
                 if (chuseok == null)
                 {
-                    chuseok = new NamedDay("Chuseok", new FixedDayResolver(8, 15, KoreanLunisolarCalendar));
+                    chuseok = new NamedDay("Chuseok", LunarDayResolver(8, 15));
                 }
                 return chuseok;
             }

@@ -77,6 +77,25 @@ namespace DateTimeExtensions.Tests
             TestHoliday(holiday, dateOnGregorian);
         }
 
+        // Years with a leap month: 2020 (leap 4th month), 2023 (leap 2nd), 2025 (leap 6th), 2028 (leap 5th)
+        [TestCase(2020, 4, 30)]
+        [TestCase(2023, 5, 27)]
+        [TestCase(2025, 5, 5)]
+        [TestCase(2028, 5, 2)]
+        public void can_identify_SeokgaTansinil_in_a_year_with_a_leap_month(int year, int month, int day)
+        {
+            TestHoliday(KO_KRHolidayStrategy.SeokgaTansinil, new DateTime(year, month, day));
+        }
+
+        [TestCase(2020, 10, 1)]
+        [TestCase(2023, 9, 29)]
+        [TestCase(2025, 10, 6)]
+        [TestCase(2028, 10, 3)]
+        public void can_identify_Chuseok_in_a_year_with_a_leap_month(int year, int month, int day)
+        {
+            TestHoliday(KO_KRHolidayStrategy.Chuseok, new DateTime(year, month, day));
+        }
+
         [Test]
         public void can_identify_Jeheonjeol()
         {
