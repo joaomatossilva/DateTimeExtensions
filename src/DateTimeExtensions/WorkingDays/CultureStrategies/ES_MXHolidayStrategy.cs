@@ -38,6 +38,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             this.InnerObservances.AddHoliday(IndependenceDay);
             this.InnerObservances.AddHoliday(RevolutionDay);
             this.InnerObservances.AddHoliday(ChangeOfFederalGovernment);
+            this.InnerObservances.AddHoliday(ChangeOfFederalGovernmentFrom2024);
             this.InnerObservances.AddHoliday(ChristianHolidays.Christmas);
         }
 
@@ -134,6 +135,9 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
         //1 December (Every 6 years from year 2000 and on)- Change of Federal Government
         private static NamedDay changeOfFederalGovernment;
 
+        // Ley Federal del Trabajo, art. 74 VII: the day the federal executive power is handed over,
+        // every six years. It was 1 December until 2018 and is 1 October from 2024
+        // (reform published in the Diario Oficial de la Federación on 30 September 2024).
         public static NamedDay ChangeOfFederalGovernment
         {
             get
@@ -144,10 +148,29 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
                         new NamedDay(
                             "National Day",
                             new YearDependantDayResolver(
-                                year => year >= 2000 && Math.Abs(year - 2000)%6 == 0,
+                                year => year >= 2000 && year < 2024 && Math.Abs(year - 2000)%6 == 0,
                                 new FixedDayResolver(12, 1)));
                 }
                 return changeOfFederalGovernment;
+            }
+        }
+
+        private static NamedDay changeOfFederalGovernmentFrom2024;
+
+        public static NamedDay ChangeOfFederalGovernmentFrom2024
+        {
+            get
+            {
+                if (changeOfFederalGovernmentFrom2024 == null)
+                {
+                    changeOfFederalGovernmentFrom2024 =
+                        new NamedDay(
+                            "National Day",
+                            new YearDependantDayResolver(
+                                year => year >= 2024 && (year - 2024)%6 == 0,
+                                new FixedDayResolver(10, 1)));
+                }
+                return changeOfFederalGovernmentFrom2024;
             }
         }
     }
