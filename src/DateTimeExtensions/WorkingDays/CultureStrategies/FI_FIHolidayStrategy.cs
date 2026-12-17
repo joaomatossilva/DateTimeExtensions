@@ -63,6 +63,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
         }
 
         //All Saints' Day - Saturday between 31 October and 6 November
+        // - the first Saturday after 30 October, so 31 October itself when it is a Saturday
         // - Same as ChristianHolidays.AllSaints but has diferent ocurrence
         private static NamedDay allSaintsDay;
 
@@ -72,7 +73,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             {
                 if (allSaintsDay == null)
                 {
-                    allSaintsDay = new NamedDay("All Saint's Day", new NthDayOfWeekAfterDayResolver(1, DayOfWeek.Saturday, 10, 31));
+                    allSaintsDay = new NamedDay("All Saint's Day", new NthDayOfWeekAfterDayResolver(1, DayOfWeek.Saturday, 10, 30));
                 }
                 return allSaintsDay;
             }
