@@ -15,6 +15,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             this.InnerObservances.AddHoliday(MothersDay);
             this.InnerObservances.AddHoliday(FathersDay);
             this.InnerObservances.AddHoliday(DivineSaviourOfTheWorld);
+            this.InnerObservances.AddHoliday(IndependenceDay);
             this.InnerObservances.AddHoliday(ChristianHolidays.DayOfTheDead);
             this.InnerObservances.AddHoliday(ChristianHolidays.Christmas);
         }
