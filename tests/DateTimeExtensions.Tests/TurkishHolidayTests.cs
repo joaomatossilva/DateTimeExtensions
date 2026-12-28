@@ -86,6 +86,18 @@ namespace DateTimeExtensions.Tests
         }
 
         [Test]
+        public void republic_day_is_holiday()
+        {
+            // 29 Ekim Cumhuriyet Bayramı (Law No. 2429, article 1)
+            var dateTimeCulture = new WorkingDayCultureInfo("tr-TR");
+            var republicDay = new DateTime(2026, 10, 29);
+
+            Assert.IsTrue(republicDay.IsHoliday(dateTimeCulture));
+            Assert.IsFalse(republicDay.IsWorkingDay(dateTimeCulture));
+            Assert.IsTrue(republicDay.AddDays(1).IsWorkingDay(dateTimeCulture));
+        }
+
+        [Test]
         public void can_generate_holidays()
         {
             var dateTimeCulture = new WorkingDayCultureInfo("tr-TR");

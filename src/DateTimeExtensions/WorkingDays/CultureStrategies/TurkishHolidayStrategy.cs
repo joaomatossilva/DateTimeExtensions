@@ -36,6 +36,7 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             this.InnerObservances.AddHoliday(GenclikVeSporBayrami);
             this.InnerObservances.AddHoliday(DemokrasiBayrami);
             this.InnerObservances.AddHoliday(ZaferBayrami);
+            this.InnerObservances.AddHoliday(CumhuriyetBayrami);
 
             this.InnerObservances.AddHoliday(RamazanBayrami1);
             this.InnerObservances.AddHoliday(RamazanBayrami2);
@@ -124,6 +125,19 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
                     zaferBayrami = new NamedDay("30 Ağustos Zafer Bayramı", new FixedDayResolver(8, 30));
                 }
                 return zaferBayrami;
+            }
+        }
+
+        private static NamedDay cumhuriyetBayrami;
+        public static NamedDay CumhuriyetBayrami
+        {
+            get
+            {
+                if (cumhuriyetBayrami == null)
+                {
+                    cumhuriyetBayrami = new NamedDay("29 Ekim Cumhuriyet Bayramı", new FixedDayResolver(10, 29));
+                }
+                return cumhuriyetBayrami;
             }
         }
 
