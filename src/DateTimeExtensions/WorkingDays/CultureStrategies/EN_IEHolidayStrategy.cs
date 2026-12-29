@@ -26,7 +26,7 @@ using DateTimeExtensions.Common;
 
 namespace DateTimeExtensions.WorkingDays.CultureStrategies
 {
-    [Locale("en-IE")]
+    // Holidays of Northern Ireland. The culture en-IE is the Republic of Ireland, see IrelandHolidayStrategy.
     public class EN_IEHolidayStrategy : EN_GBHolidayStrategy, IObservancesStrategy
     {
         public EN_IEHolidayStrategy()

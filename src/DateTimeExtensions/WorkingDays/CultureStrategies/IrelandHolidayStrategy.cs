@@ -12,6 +12,8 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
         public IrelandHolidayStrategy()
         {
             this.InnerObservances.AddHoliday(GlobalHolidays.NewYear);
+            this.InnerObservances.AddHoliday(StBrigidsDay);
+            this.InnerObservances.AddHoliday(StBrigidsDayOnFriday);
             this.InnerObservances.AddHoliday(GlobalHolidays.StPatricsDay);
             this.InnerObservances.AddHoliday(ChristianHolidays.EasterMonday);
             this.InnerObservances.AddHoliday(new NamedDay("May Day", new NthDayOfWeekAfterDayResolver(1, DayOfWeek.Monday, GlobalHolidays.MayDay.Resolver)));
@@ -20,6 +22,36 @@ namespace DateTimeExtensions.WorkingDays.CultureStrategies
             this.InnerObservances.AddHoliday(OctoberHoliday);
             this.InnerObservances.AddHoliday(ChristianHolidays.Christmas);
             this.InnerObservances.AddHoliday(ChristianHolidays.StStephansDay);
+        }
+
+        // 1st Monday in February from 2023, or 1 February when that is a Friday - St Brigid's Day
+        // (S.I. No. 50/2022, regulations 4 and 5)
+        private static NamedDay stBrigidsDay;
+
+        public static NamedDay StBrigidsDay
+        {
+            get
+            {
+                return stBrigidsDay ??
+                       (stBrigidsDay =
+                           new NamedDay("St. Brigid's Day", new YearDependantDayResolver(
+                               year => year >= 2023 && new DateTime(year, 2, 1).DayOfWeek != DayOfWeek.Friday,
+                               new NthDayOfWeekInMonthDayResolver(1, DayOfWeek.Monday, 2, CountDirection.FromFirst))));
+            }
+        }
+
+        private static NamedDay stBrigidsDayOnFriday;
+
+        public static NamedDay StBrigidsDayOnFriday
+        {
+            get
+            {
+                return stBrigidsDayOnFriday ??
+                       (stBrigidsDayOnFriday =
+                           new NamedDay("St. Brigid's Day", new YearDependantDayResolver(
+                               year => year >= 2023 && new DateTime(year, 2, 1).DayOfWeek == DayOfWeek.Friday,
+                               new FixedDayResolver(2, 1))));
+            }
         }
 
         // 1st Monday in June - June NamedDay
