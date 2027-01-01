@@ -101,5 +101,26 @@ namespace DateTimeExtensions.Tests
                 Assert.That(originalDate.SetTime(15, 30, 45, 500).Kind, Is.EqualTo(kind));
             });
         }
+          [Test]
+        public void Ceiling_Returns_Input_When_Already_On_The_Boundary()
+        {
+            var interval = TimeSpan.FromMinutes(15);
+            var boundary = new DateTime(2026, 12, 27, 10, 0, 0);
+
+            var result = boundary.Ceiling(interval);
+
+            Assert.That(result, Is.EqualTo(boundary));
+        }
+
+        [Test]
+        public void Ceiling_Rounds_Up_When_Not_On_The_Boundary()
+        {
+            var interval = TimeSpan.FromMinutes(15);
+            var input = new DateTime(2026, 12, 27, 10, 0, 1);
+
+            var result = input.Ceiling(interval);
+
+            Assert.That(result, Is.EqualTo(new DateTime(2026, 12, 27, 10, 15, 0)));
+        }
     }
 }
