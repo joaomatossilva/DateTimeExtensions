@@ -148,7 +148,8 @@ namespace DateTimeExtensions
         /// <returns>The new ceilinged DateTime object</returns>
         public static DateTime Ceiling(this DateTime dt, TimeSpan interval)
         {
-            return dt.AddTicks(interval.Ticks - (dt.Ticks % interval.Ticks));
+              var remainder = dt.Ticks % interval.Ticks;
+            return remainder == 0 ? dt : dt.AddTicks(interval.Ticks - remainder);
         }
 
         /// <summary>
